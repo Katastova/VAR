@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static '../static/my_app/css/cart.css' %}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <a href="{% url 'catalog' %}" class="back-link">← Продолжить покупки</a>
+        <h1>Корзина</h1>
+    </div>
+
+    {% if cart_items %}
+    <div class="cart-items">
+        {% for item in cart_items %}
+        <div class="cart-item">
+            <div class="item-image">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                {% else %}
+                    <div class="no-image">Нет изображения</div>
+                {% endif %}
+            </div>
+            <div class="item-details">
+                <h3>{{ item.name }}</h3>
+                <p class="price">{{ item.price }} ₽</p>
+            </div>
+            <div class="item-actions">
+                <form method="post" action="{% url 'remove_from_cart' item.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="remove-btn">Удалить</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="cart-summary">
+        <div class="total-price">
+            <strong>Общая сумма: {{ total_price }} ₽</strong>
+        </div>
+        <button class="checkout-btn">Оформить заказ</button>
+    </div>
+
+    {% else %}
+    <div class="empty-cart">
+        <h2>Корзина пуста</h2>
+        <p>Добавьте товары из каталога</p>
+        <a href="{% url 'catalog' %}" class="continue-shopping">Перейти к покупкам</a>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Карточка товара: {{ videocard.name }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static '../static/my_app/css/style.css' %}">
+</head>
+<body>
+<div class="container">
+     <div class="header">
+        <a href="{% url 'catalog' %}" class="back-link">← Назад к каталогу</a>
+        <a href="{% url 'cart' %}" class="cart-link">🛒 Корзина</a>
+    </div>
+    <h1>Карточка товара: {{ videocard.name }}</h1>
+    <div class="info-row">
+        <span class="label">Стоимость:</span>
+        <span>{{ videocard.price }} ₽</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Описание:</span>
+        <span>{{ videocard.description }}</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Наличие:</span>
+        <span class="{% if videocards.available %}available{% else %}not-available{% endif %}">
+            {% if videocard.available %}
+                Есть в наличии
+            {% else %}
+                Нет в наличии
+            {% endif %}
+        </span>
+    </div>
+     {% if videocard.available %}
+    <div class="add-to-cart-section">
+        <form method="post" action="{% url 'add_to_cart' videocard.id %}">
+            {% csrf_token %}
+            <button type="submit" class="add-to-cart-btn-large">Добавить в корзину</button>
+        </form>
+    </div>
+    {% endif %}
+    <div class="img-container">
+        <img src="{{ videocard.image.url }}" alt="{{ videocard.name }}">
+    </div>
+</div>
+</body>
+</html>

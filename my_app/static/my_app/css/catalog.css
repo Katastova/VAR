@@ -1,0 +1,120 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #1a1a4a;
+    color: #e0e0ff;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 50px;
+    color: #00ffff;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.table-container {
+    max-width: 1400px;
+    margin: 50px auto;
+    overflow-x: auto;
+    background: rgba(16, 16, 64, 0.8);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #0044ff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(10, 10, 40, 0.9);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid #0033aa;
+}
+
+th {
+    background: #0088ff;
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.videocard-image {
+    max-width: 250px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    border: 2px solid #0044ff;
+    box-shadow: 0 0 15px rgba(0, 100, 255, 0.5);
+}
+
+.videocard-link {
+    color: #00aaff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.videocard-link:hover {
+    color: #00ffff;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.7);
+}
+
+.prices-column {
+    font-weight: bold;
+    color: #00ff88;
+    text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+}
+
+.add-to-cart-btn {
+    background: linear-gradient(135deg, #00aa00 0%, #00ff00 100%);
+    color: #001122;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+
+.not-available {
+    color: #ff0066;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    background: rgba(255, 0, 102, 0.1);
+    border-radius: 20px;
+    display: inline-block;
+    border: 1px solid #ff0066;
+    text-shadow: 0 0 5px rgba(255, 0, 102, 0.5);
+}
+
+.cart-link {
+    background: linear-gradient(135deg, #6666ff 0%, #9999ff 100%);
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: inline-block;
+    margin: 10px;
+    box-shadow: 0 0 15px rgba(102, 102, 255, 0.4);
+}

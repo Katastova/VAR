@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог товаров</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static '../static/my_app/css/catalog.css' %}">
+</head>
+<body>
+    <div class="header">
+        <a href="{% url 'cart' %}" class="cart-link">🛒 Корзина ({{ cart_items_count }})</a>
+    </div>
+    <h1>Магазин видеокарт</h1>
+    <div class="table-container">
+        <table>
+            <tbody>
+                {% for videocard in videocards %}
+                <tr>
+                    <td><img class="videocard-image" src="{{ videocard.image }}" alt="{{ videocard.name }}"></td>
+                    <td><a class="videocard-link" href="card?id={{ videocard.id }}">{{ videocard.name }}</a></td>
+                    <td class="prices-column">{{ videocard.price }} ₽</td>
+                    <td>
+                        {% if videocard.available %}
+                            <form method="post" action="{% url 'add_to_cart' videocard.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="add-to-cart-btn">В корзину</button>
+                            </form>
+                        {% else %}
+                            <span class="not-available">Нет в наличии</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
